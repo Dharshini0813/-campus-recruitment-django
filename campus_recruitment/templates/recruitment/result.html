@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Prediction Result{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">🎯 Result: {{ result.prediction }}</h2>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>📊 Confidence</h5>
+                <h2 class="text-primary">{{ result.confidence }}%</h2>
+                <div class="progress">
+                    <div class="progress-bar bg-primary"
+                         style="width: {{ result.confidence }}%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>📈 Performance</h5>
+                <h4>{{ result.performance }}</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm mt-3">
+    <div class="card-body">
+        <h5>📋 Detailed Feedback</h5>
+        <ul class="list-group list-group-flush">
+            {% for key, value in feedback.items %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>{{ key }}</span>
+                    <span class="badge {% if value == 'Strong' %}bg-success{% else %}bg-warning text-dark{% endif %}">
+                        {{ value }}
+                    </span>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+<div class="alert alert-warning mt-3">
+    💡 <strong>Suggestion:</strong> {{ result.recommendation }}
+</div>
+
+<div class="card shadow-sm mt-3">
+    <div class="card-body">
+        <h6 class="text-muted">Score Summary</h6>
+        <div class="row text-center">
+            <div class="col">
+                <small class="text-muted">Aptitude/Test</small>
+                <div class="h4">{{ result.normalized_score }}/10</div>
+            </div>
+            <div class="col">
+                <small class="text-muted">Technical</small>
+                <div class="h4">{{ result.technical_skill }}/10</div>
+            </div>
+            <div class="col">
+                <small class="text-muted">Communication</small>
+                <div class="h4">{{ result.communication_skill }}/10</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'dashboard' %}" class="btn btn-primary">🏠 Back to Dashboard</a>
+    <a href="{% url 'history' %}" class="btn btn-outline-secondary">📜 View History</a>
+</div>
+{% endblock %}

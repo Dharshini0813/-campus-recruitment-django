@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Placement Prediction{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">📥 Additional Skills</h2>
+
+<div class="alert alert-success">
+    ✅ Your Score: <strong>{{ result.score }}/{{ result.total }}</strong>
+</div>
+<div class="alert alert-info">
+    📊 Normalized Score: <strong>{{ result.normalized_score }}/10</strong>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-4">
+                <label class="form-label">💻 Technical Skill: <span id="techVal">5</span>/10</label>
+                <input type="range" name="technical" min="0" max="10" value="5"
+                       class="form-range" id="techSlider"
+                       oninput="document.getElementById('techVal').innerText = this.value">
+            </div>
+            <div class="mb-4">
+                <label class="form-label">🗣 Communication Skill: <span id="commVal">5</span>/10</label>
+                <input type="range" name="communication" min="0" max="10" value="5"
+                       class="form-range" id="commSlider"
+                       oninput="document.getElementById('commVal').innerText = this.value">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">🚀 Predict Placement</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

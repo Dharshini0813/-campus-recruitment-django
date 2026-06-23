@@ -1,0 +1,28 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.card {
+    border: none;
+    border-radius: 0.6rem;
+}
+
+.btn {
+    border-radius: 0.45rem;
+}
+
+.alert {
+    border-radius: 0.5rem;
+}
+
+.form-control, .form-select {
+    border-radius: 0.45rem;
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+}
+
+footer {
+    border-top: 1px solid #dee2e6;
+}

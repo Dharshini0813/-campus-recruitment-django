@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Test History{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">📜 My Test History</h2>
+
+{% if results %}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-primary">
+                <tr>
+                    <th>Date</th>
+                    <th>Test</th>
+                    <th>Score</th>
+                    <th>Tech</th>
+                    <th>Comm</th>
+                    <th>Prediction</th>
+                    <th>Confidence</th>
+                    <th>Performance</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in results %}
+                    <tr>
+                        <td>{{ r.created_at|date:"d M Y, H:i" }}</td>
+                        <td>{{ r.test_type }}</td>
+                        <td>{{ r.score }}/{{ r.total }} ({{ r.normalized_score }}/10)</td>
+                        <td>{{ r.technical_skill }}</td>
+                        <td>{{ r.communication_skill }}</td>
+                        <td>{{ r.prediction|default:"—" }}</td>
+                        <td>{{ r.confidence|default:"—" }}%</td>
+                        <td>{{ r.performance|default:"—" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <p class="text-muted">No results yet. <a href="{% url 'dashboard' %}">Take a test</a> to begin.</p>
+{% endif %}
+{% endblock %}
